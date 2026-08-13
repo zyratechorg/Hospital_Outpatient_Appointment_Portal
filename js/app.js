@@ -155,26 +155,25 @@ function toggleTheme() {
 
 // Language/RTL Management
 function initLanguage() {
-  const savedLang = localStorage.getItem("hospital-lang") || "en";
-  setLanguage(savedLang);
+  state.language = "en"; // Force English language
+  const savedDir = localStorage.getItem("hospital-dir") || "ltr";
+  setDirection(savedDir);
 }
 
-function setLanguage(lang) {
-  state.language = lang;
-  localStorage.setItem("hospital-lang", lang);
+function setDirection(dir) {
+  state.direction = dir;
+  localStorage.setItem("hospital-dir", dir);
   const htmlElement = document.documentElement;
   
-  if (lang === "ar") {
+  if (dir === "rtl") {
     htmlElement.setAttribute("dir", "rtl");
-    htmlElement.setAttribute("lang", "ar");
   } else {
     htmlElement.setAttribute("dir", "ltr");
-    htmlElement.setAttribute("lang", "en");
   }
   
   const langBtn = document.getElementById("lang-toggle-btn");
   if (langBtn) {
-    langBtn.setAttribute("title", lang === "ar" ? "Switch to English" : "تغيير إلى العربية (RTL)");
+    langBtn.setAttribute("title", dir === "rtl" ? "Switch to LTR Layout" : "Switch to RTL Layout");
   }
   
   applyTranslations();
@@ -183,7 +182,8 @@ function setLanguage(lang) {
 }
 
 function toggleLanguage() {
-  setLanguage(state.language === "en" ? "ar" : "en");
+  const newDir = state.direction === "rtl" ? "ltr" : "rtl";
+  setDirection(newDir);
 }
 
 function applyTranslations() {
@@ -1062,6 +1062,25 @@ function closeGeneralModal() {
   }
 }
 
+function toggleFaq(button) {
+  const icon = button.querySelector("i");
+  const content = button.nextElementSibling;
+  
+  const isOpen = content.style.maxHeight && content.style.maxHeight !== "0px";
+  
+  document.querySelectorAll(".faq-content").forEach(c => {
+    c.style.maxHeight = "0px";
+    const btn = c.previousElementSibling;
+    const ic = btn.querySelector("i");
+    if (ic) ic.classList.remove("rotate-180");
+  });
+  
+  if (!isOpen) {
+    content.style.maxHeight = content.scrollHeight + "px";
+    if (icon) icon.classList.add("rotate-180");
+  }
+}
+
 // Download PDF
 function downloadMockPDF(type, id) {
   showToast(`Initiating download for ${type} PDF (${id})...`, "success");
@@ -1478,3 +1497,6 @@ window.closeGeneralModal = closeGeneralModal;
 window.downloadMockPDF = downloadMockPDF;
 window.handleLogout = handleLogout;
 window.showToast = showToast;
+window.toggleLanguage = toggleLanguage;
+window.toggleTheme = toggleTheme;
+window.toggleFaq = toggleFaq;

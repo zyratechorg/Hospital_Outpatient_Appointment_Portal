@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Apex Outpatient Care | Contact & Enquiry</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="description"
     content="Reach our outpatient help desk or submit a direct OPD consult slot booking request.">
 
@@ -16,14 +17,14 @@
       theme: {
         extend: {
           colors: {
-            primary: '#087F8C',
-            secondary: '#16324F',
-            accent: '#E6A23C',
-            softIvory: '#F7F9F8',
-            cardWhite: '#FFFFFF',
-            darkSlate: '#243746',
-            primaryHover: '#066570',
-            secondaryHover: '#0F2338',
+            primary: 'var(--primary-teal)',
+            secondary: 'var(--secondary-navy)',
+            accent: 'var(--accent-amber)',
+            softIvory: 'var(--bg-ivory)',
+            cardWhite: 'var(--card-white)',
+            darkSlate: 'var(--text-slate)',
+            primaryHover: 'var(--primary-teal-hover)',
+            secondaryHover: 'var(--secondary-navy-hover)',
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
@@ -77,25 +78,25 @@
       </a>
 
       <!-- Desktop Nav Link Menu -->
-      <nav class="hidden lg:flex items-center gap-8">
-        <a href="index.html" class="nav-link text-sm font-medium hover:text-primary transition"
+      <nav class="hidden lg:flex items-center lg:gap-3 xl:gap-6 text-xs xl:text-sm">
+        <a href="index.html" class="nav-link font-medium hover:text-primary transition"
           data-translate="navHome1">Home 1</a>
-        <a href="home2.html" class="nav-link text-sm font-medium hover:text-primary transition"
+        <a href="home2.html" class="nav-link font-medium hover:text-primary transition"
           data-translate="navHome2">Home 2</a>
-        <a href="about.html" class="nav-link text-sm font-medium hover:text-primary transition"
+        <a href="about.html" class="nav-link font-medium hover:text-primary transition"
           data-translate="navAbout">About Hospital</a>
-        <a href="departments.html" class="nav-link text-sm font-medium hover:text-primary transition"
+        <a href="departments.html" class="nav-link font-medium hover:text-primary transition"
           data-translate="navDepts">Departments</a>
-        <a href="doctors.html" class="nav-link text-sm font-medium hover:text-primary transition"
+        <a href="doctors.html" class="nav-link font-medium hover:text-primary transition"
           data-translate="navDocs">Doctors</a>
-        <a href="contact.html" class="nav-link text-sm font-medium hover:text-primary transition"
+        <a href="contact.html" class="nav-link font-medium hover:text-primary transition"
           data-translate="navContact">Contact</a>
-        <a href="dashboard.html" class="nav-link text-sm font-medium hover:text-primary transition"
+        <a href="dashboard.html" class="nav-link font-medium hover:text-primary transition"
           data-translate="navDashboard">Dashboard</a>
       </nav>
 
       <!-- CTA & Utility Options -->
-      <div class="hidden lg:flex items-center gap-4">
+      <div class="hidden lg:flex items-center lg:gap-2 xl:gap-4">
 
         <!-- RTL Toggle -->
         <button id="lang-toggle-btn"
@@ -110,16 +111,9 @@
           <i id="theme-toggle-icon" data-lucide="moon" class="w-4 h-4"></i>
         </button>
 
-        <!-- Access / Profile CTA -->
-        <a id="nav-login-btn" href="login.html"
-          class="text-sm font-semibold text-secondary dark:text-white hover:text-primary transition"
-          data-translate="navLogin">
-          Patient Login
-        </a>
-
         <!-- Main Sign Up Button -->
         <a id="nav-signup-btn" href="signup.html"
-          class="py-2.5 px-5 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primaryHover transition shadow-md shadow-primary/10"
+          class="py-2 px-3.5 xl:py-2.5 xl:px-5 bg-primary text-white text-xs xl:text-sm font-bold rounded-lg hover:bg-primaryHover transition shadow-md shadow-primary/10"
           data-translate="navSignup">
           Sign Up
         </a>
@@ -160,9 +154,6 @@
           </button>
         </div>
 
-        <a id="mobile-login-btn" href="login.html"
-          class="block text-center py-2.5 border border-primary text-primary font-semibold rounded-lg"
-          data-translate="navLogin">Patient Login</a>
         <a id="mobile-signup-btn" href="signup.html"
           class="block text-center py-2.5 bg-primary text-white font-bold rounded-lg shadow-sm"
           data-translate="navSignup">Sign Up</a>
@@ -338,9 +329,86 @@
     </div>
   </section>
 
+  <!-- FAQ's Section -->
+  <section class="border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-[#0E1620] py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <h2 class="text-3xl font-extrabold text-secondary dark:text-white">Frequently Asked Questions</h2>
+        <p class="text-gray-500 dark:text-gray-400 text-sm mt-2">Find answers to commonly asked questions about outpatient services, slot scheduling, and records access.</p>
+      </div>
+
+      <div class="space-y-4">
+        <!-- FAQ Item 1 -->
+        <div class="bg-white dark:bg-cardWhite border border-gray-100 dark:border-gray-800 rounded-xl overflow-hidden premium-shadow transition-all duration-300">
+          <button class="w-full flex items-center justify-between p-5 text-left font-bold text-secondary dark:text-white hover:text-primary transition focus:outline-none" onclick="window.toggleFaq(this)">
+            <span class="text-sm md:text-base">How do I book an outpatient appointment?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 shrink-0 transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <div class="p-5 pt-0 text-xs md:text-sm text-gray-600 dark:text-gray-400 border-t border-gray-100/50 dark:border-gray-800/50 leading-relaxed">
+              You can book an appointment online by signing up for an account, navigating to the "Dashboard", selecting a specialty and doctor, and choosing an available date/time slot. Alternatively, submit the booking enquiry form on this page.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="bg-white dark:bg-cardWhite border border-gray-100 dark:border-gray-800 rounded-xl overflow-hidden premium-shadow transition-all duration-300">
+          <button class="w-full flex items-center justify-between p-5 text-left font-bold text-secondary dark:text-white hover:text-primary transition focus:outline-none" onclick="window.toggleFaq(this)">
+            <span class="text-sm md:text-base">Can I reschedule or cancel my booked appointment?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 shrink-0 transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <div class="p-5 pt-0 text-xs md:text-sm text-gray-600 dark:text-gray-400 border-t border-gray-100/50 dark:border-gray-800/50 leading-relaxed">
+              Yes. Log in to your Patient Portal, head to the "Appointments" tab in the dashboard, and select the reschedule or cancel option next to your upcoming appointment.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="bg-white dark:bg-cardWhite border border-gray-100 dark:border-gray-800 rounded-xl overflow-hidden premium-shadow transition-all duration-300">
+          <button class="w-full flex items-center justify-between p-5 text-left font-bold text-secondary dark:text-white hover:text-primary transition focus:outline-none" onclick="window.toggleFaq(this)">
+            <span class="text-sm md:text-base">How do I download my prescription and laboratory reports?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 shrink-0 transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <div class="p-5 pt-0 text-xs md:text-sm text-gray-600 dark:text-gray-400 border-t border-gray-100/50 dark:border-gray-800/50 leading-relaxed">
+              Once your doctor publishes the prescriptions or diagnostic results, they will instantly appear in the "Prescriptions" and "Lab Reports" sections of your Dashboard, ready for viewing and PDF download.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="bg-white dark:bg-cardWhite border border-gray-100 dark:border-gray-800 rounded-xl overflow-hidden premium-shadow transition-all duration-300">
+          <button class="w-full flex items-center justify-between p-5 text-left font-bold text-secondary dark:text-white hover:text-primary transition focus:outline-none" onclick="window.toggleFaq(this)">
+            <span class="text-sm md:text-base">What should I bring for my first OPD consult?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 shrink-0 transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <div class="p-5 pt-0 text-xs md:text-sm text-gray-600 dark:text-gray-400 border-t border-gray-100/50 dark:border-gray-800/50 leading-relaxed">
+              Please bring a valid government-issued ID card, any existing medical history records, and a referral letter from your family physician if applicable.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Item 5 -->
+        <div class="bg-white dark:bg-cardWhite border border-gray-100 dark:border-gray-800 rounded-xl overflow-hidden premium-shadow transition-all duration-300">
+          <button class="w-full flex items-center justify-between p-5 text-left font-bold text-secondary dark:text-white hover:text-primary transition focus:outline-none" onclick="window.toggleFaq(this)">
+            <span class="text-sm md:text-base">Is emergency outpatient treatment covered under normal timings?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 shrink-0 transform transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <div class="p-5 pt-0 text-xs md:text-sm text-gray-600 dark:text-gray-400 border-t border-gray-100/50 dark:border-gray-800/50 leading-relaxed">
+              Our General Outpatient Department operates from 8:00 AM to 8:00 PM. For acute cases outside these hours, please contact our 24/7 emergency hotline at +1 (800) 555-0199 or visit the emergency trauma center.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer id="main-footer"
-    class="bg-[#16324F] dark:bg-[#17222E] text-white pt-16 pb-8 border-t border-white/5 transition-colors duration-300">
+    class="bg-white dark:bg-[#17222E] text-darkSlate dark:text-white pt-16 pb-8 border-t border-gray-100 dark:border-white/5 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
       <div>
         <div class="flex items-center gap-3 mb-6">
@@ -349,20 +417,20 @@
           </div>
           <span class="font-heading text-base font-extrabold tracking-tight">APEX CLINIC</span>
         </div>
-        <p class="text-gray-400 text-xs leading-relaxed max-w-xs mb-6" data-translate="footerText">
+        <p class="text-gray-500 dark:text-gray-400 text-xs leading-relaxed max-w-xs mb-6" data-translate="footerText">
           Providing compassionate, state-of-the-art healthcare to our community. Trust us with your family's health.
         </p>
         <div class="flex gap-3">
-          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="Facebook">
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="Facebook">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
           </a>
-          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="X (Twitter)">
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="X (Twitter)">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </a>
-          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="Instagram">
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="Instagram">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
           </a>
-          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="LinkedIn">
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="LinkedIn">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
           </a>
         </div>
@@ -370,28 +438,28 @@
 
       <div>
         <h4 class="font-extrabold text-sm mb-6 uppercase tracking-wider text-primary">Portal Navigation</h4>
-        <ul class="space-y-3.5 text-xs text-gray-400">
-          <li><a href="index.html" class="hover:text-white transition">Home 1 Layout</a></li>
-          <li><a href="home2.html" class="hover:text-white transition">Home 2 Layout</a></li>
-          <li><a href="departments.html" class="hover:text-white transition">Medical Specialties</a></li>
-          <li><a href="doctors.html" class="hover:text-white transition">Clinical Doctors</a></li>
-          <li><a href="about.html" class="hover:text-white transition">Institutional Info</a></li>
+        <ul class="space-y-3.5 text-xs text-gray-500 dark:text-gray-400">
+          <li><a href="index.html" class="hover:text-primary dark:hover:text-white transition">Home 1 Layout</a></li>
+          <li><a href="home2.html" class="hover:text-primary dark:hover:text-white transition">Home 2 Layout</a></li>
+          <li><a href="departments.html" class="hover:text-primary dark:hover:text-white transition">Medical Specialties</a></li>
+          <li><a href="doctors.html" class="hover:text-primary dark:hover:text-white transition">Clinical Doctors</a></li>
+          <li><a href="about.html" class="hover:text-primary dark:hover:text-white transition">Institutional Info</a></li>
         </ul>
       </div>
 
       <div>
         <h4 class="font-extrabold text-sm mb-6 uppercase tracking-wider text-primary">Patient Access</h4>
-        <ul class="space-y-3.5 text-xs text-gray-400">
-          <li><a href="login.html" class="hover:text-white transition">Sign In Portal</a></li>
-          <li><a href="signup.html" class="hover:text-white transition">Register Account</a></li>
-          <li><a href="dashboard.html" class="hover:text-white transition">Outpatient Records</a></li>
-          <li><a href="contact.html" class="hover:text-white transition">Appointment Enquiry</a></li>
+        <ul class="space-y-3.5 text-xs text-gray-500 dark:text-gray-400">
+          <li><a href="login.html" class="hover:text-primary dark:hover:text-white transition">Sign In Portal</a></li>
+          <li><a href="signup.html" class="hover:text-primary dark:hover:text-white transition">Register Account</a></li>
+          <li><a href="dashboard.html" class="hover:text-primary dark:hover:text-white transition">Outpatient Records</a></li>
+          <li><a href="contact.html" class="hover:text-primary dark:hover:text-white transition">Appointment Enquiry</a></li>
         </ul>
       </div>
 
       <div>
         <h4 class="font-extrabold text-sm mb-6 uppercase tracking-wider text-primary">Support Desk</h4>
-        <div class="space-y-4 text-xs text-gray-400">
+        <div class="space-y-4 text-xs text-gray-500 dark:text-gray-400">
           <p class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-primary shrink-0"></i> <span>+1
               (555) 019-2830</span></p>
           <p class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-primary shrink-0"></i>
@@ -403,7 +471,7 @@
     </div>
 
     <div
-      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/5 pt-8 text-center flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-gray-100 dark:border-white/5 pt-8 text-center flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
       <p>&copy; 2026 Apex Multi-Specialty Clinic. All rights reserved.</p>
       <div class="flex gap-6">
         <a href="#" onclick="event.preventDefault();" class="hover:underline">Privacy Policy</a>

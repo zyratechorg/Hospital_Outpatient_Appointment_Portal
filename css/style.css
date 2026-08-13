@@ -26,6 +26,12 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Manrope', sans-serif;
   color: var(--secondary-navy);
+  font-weight: 500 !important; /* Keep heading font weights below 600 */
+}
+
+/* Maintain paragraph/subheading font weights between 400-550 */
+.font-medium, .font-semibold, .font-bold, .font-extrabold, strong, b {
+  font-weight: 500 !important;
 }
 
 /* Custom Scrollbar */
@@ -49,10 +55,22 @@ h1, h2, h3, h4, h5, h6 {
   --card-white: #17222E;
   --text-slate: #E2E8F0;
   --secondary-navy: #F7F9F8;
+  --secondary-navy-hover: #E2E8F0;
 }
 
 .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
   color: #FFFFFF;
+}
+
+/* Form controls color inheritance and dark mode options formatting */
+input, select, textarea {
+  color: inherit;
+  font-family: inherit;
+}
+
+.dark select option {
+  background-color: var(--card-white);
+  color: var(--text-slate);
 }
 
 /* Fade-in Transition for SPA Views */
@@ -154,4 +172,38 @@ h1, h2, h3, h4, h5, h6 {
     transform: scale(0.95);
     box-shadow: 0 0 0 0 rgba(8, 127, 140, 0);
   }
+}
+
+
+/* Social Media Icons visibility & contrast fixes */
+a[title="Facebook"],
+a[title="Instagram"],
+a[title="LinkedIn"],
+a[title="X (Twitter)"] {
+  color: #4B5563 !important; /* text-gray-600 */
+  background-color: #F3F4F6 !important; /* bg-gray-100 */
+}
+
+a[title="Facebook"]:hover,
+a[title="Instagram"]:hover,
+a[title="LinkedIn"]:hover,
+a[title="X (Twitter)"]:hover {
+  color: #FFFFFF !important;
+  background-color: var(--primary-teal) !important;
+}
+
+.dark a[title="Facebook"],
+.dark a[title="Instagram"],
+.dark a[title="LinkedIn"],
+.dark a[title="X (Twitter)"] {
+  color: var(--text-slate) !important; /* text-gray-200 / E2E8F0 */
+  background-color: rgba(255, 255, 255, 0.05) !important; /* bg-white/5 */
+}
+
+.dark a[title="Facebook"]:hover,
+.dark a[title="Instagram"]:hover,
+.dark a[title="LinkedIn"]:hover,
+.dark a[title="X (Twitter)"]:hover {
+  color: #FFFFFF !important;
+  background-color: var(--primary-teal) !important;
 }

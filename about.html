@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Apex Outpatient Care | About Hospital</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="description"
     content="Read about our core history, outpatient standards, vision, diagnostics, and team coordinates.">
 
@@ -16,14 +17,14 @@
       theme: {
         extend: {
           colors: {
-            primary: '#087F8C',
-            secondary: '#16324F',
-            accent: '#E6A23C',
-            softIvory: '#F7F9F8',
-            cardWhite: '#FFFFFF',
-            darkSlate: '#243746',
-            primaryHover: '#066570',
-            secondaryHover: '#0F2338',
+            primary: 'var(--primary-teal)',
+            secondary: 'var(--secondary-navy)',
+            accent: 'var(--accent-amber)',
+            softIvory: 'var(--bg-ivory)',
+            cardWhite: 'var(--card-white)',
+            darkSlate: 'var(--text-slate)',
+            primaryHover: 'var(--primary-teal-hover)',
+            secondaryHover: 'var(--secondary-navy-hover)',
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
@@ -77,25 +78,25 @@
       </a>
 
       <!-- Desktop Nav Link Menu -->
-      <nav class="hidden lg:flex items-center gap-8">
-        <a href="index.html" class="nav-link text-sm font-medium hover:text-primary transition"
+      <nav class="hidden lg:flex items-center lg:gap-3 xl:gap-6 text-xs xl:text-sm">
+        <a href="index.html" class="nav-link font-medium hover:text-primary transition"
           data-translate="navHome1">Home 1</a>
-        <a href="home2.html" class="nav-link text-sm font-medium hover:text-primary transition"
+        <a href="home2.html" class="nav-link font-medium hover:text-primary transition"
           data-translate="navHome2">Home 2</a>
-        <a href="about.html" class="nav-link text-sm font-medium hover:text-primary transition"
+        <a href="about.html" class="nav-link font-medium hover:text-primary transition"
           data-translate="navAbout">About Hospital</a>
-        <a href="departments.html" class="nav-link text-sm font-medium hover:text-primary transition"
+        <a href="departments.html" class="nav-link font-medium hover:text-primary transition"
           data-translate="navDepts">Departments</a>
-        <a href="doctors.html" class="nav-link text-sm font-medium hover:text-primary transition"
+        <a href="doctors.html" class="nav-link font-medium hover:text-primary transition"
           data-translate="navDocs">Doctors</a>
-        <a href="contact.html" class="nav-link text-sm font-medium hover:text-primary transition"
+        <a href="contact.html" class="nav-link font-medium hover:text-primary transition"
           data-translate="navContact">Contact</a>
-        <a href="dashboard.html" class="nav-link text-sm font-medium hover:text-primary transition"
+        <a href="dashboard.html" class="nav-link font-medium hover:text-primary transition"
           data-translate="navDashboard">Dashboard</a>
       </nav>
 
       <!-- CTA & Utility Options -->
-      <div class="hidden lg:flex items-center gap-4">
+      <div class="hidden lg:flex items-center lg:gap-2 xl:gap-4">
 
         <!-- RTL Toggle -->
         <button id="lang-toggle-btn"
@@ -110,16 +111,9 @@
           <i id="theme-toggle-icon" data-lucide="moon" class="w-4 h-4"></i>
         </button>
 
-        <!-- Access / Profile CTA -->
-        <a id="nav-login-btn" href="login.html"
-          class="text-sm font-semibold text-secondary dark:text-white hover:text-primary transition"
-          data-translate="navLogin">
-          Patient Login
-        </a>
-
         <!-- Main Sign Up Button -->
         <a id="nav-signup-btn" href="signup.html"
-          class="py-2.5 px-5 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primaryHover transition shadow-md shadow-primary/10"
+          class="py-2 px-3.5 xl:py-2.5 xl:px-5 bg-primary text-white text-xs xl:text-sm font-bold rounded-lg hover:bg-primaryHover transition shadow-md shadow-primary/10"
           data-translate="navSignup">
           Sign Up
         </a>
@@ -160,9 +154,6 @@
           </button>
         </div>
 
-        <a id="mobile-login-btn" href="login.html"
-          class="block text-center py-2.5 border border-primary text-primary font-semibold rounded-lg"
-          data-translate="navLogin">Patient Login</a>
         <a id="mobile-signup-btn" href="signup.html"
           class="block text-center py-2.5 bg-primary text-white font-bold rounded-lg shadow-sm"
           data-translate="navSignup">Sign Up</a>
@@ -269,7 +260,7 @@
 
   <!-- Footer -->
   <footer id="main-footer"
-    class="bg-[#16324F] dark:bg-[#17222E] text-white pt-16 pb-8 border-t border-white/5 transition-colors duration-300">
+    class="bg-white dark:bg-[#17222E] text-darkSlate dark:text-white pt-16 pb-8 border-t border-gray-100 dark:border-white/5 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
       <div>
         <div class="flex items-center gap-3 mb-6">
@@ -278,20 +269,20 @@
           </div>
           <span class="font-heading text-base font-extrabold tracking-tight">APEX CLINIC</span>
         </div>
-        <p class="text-gray-400 text-xs leading-relaxed max-w-xs mb-6" data-translate="footerText">
+        <p class="text-gray-500 dark:text-gray-400 text-xs leading-relaxed max-w-xs mb-6" data-translate="footerText">
           Providing compassionate, state-of-the-art healthcare to our community. Trust us with your family's health.
         </p>
         <div class="flex gap-3">
-          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="Facebook">
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="Facebook">
             <i data-lucide="facebook" class="w-4 h-4"></i>
           </a>
-          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="X (Twitter)">
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="X (Twitter)">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </a>
-          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="Instagram">
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="Instagram">
             <i data-lucide="instagram" class="w-4 h-4"></i>
           </a>
-          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="LinkedIn">
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="LinkedIn">
             <i data-lucide="linkedin" class="w-4 h-4"></i>
           </a>
         </div>
@@ -299,28 +290,28 @@
 
       <div>
         <h4 class="font-extrabold text-sm mb-6 uppercase tracking-wider text-primary">Portal Navigation</h4>
-        <ul class="space-y-3.5 text-xs text-gray-400">
-          <li><a href="index.html" class="hover:text-white transition">Home 1 Layout</a></li>
-          <li><a href="home2.html" class="hover:text-white transition">Home 2 Layout</a></li>
-          <li><a href="departments.html" class="hover:text-white transition">Medical Specialties</a></li>
-          <li><a href="doctors.html" class="hover:text-white transition">Clinical Doctors</a></li>
-          <li><a href="about.html" class="hover:text-white transition">Institutional Info</a></li>
+        <ul class="space-y-3.5 text-xs text-gray-500 dark:text-gray-400">
+          <li><a href="index.html" class="hover:text-primary dark:hover:text-white transition">Home 1 Layout</a></li>
+          <li><a href="home2.html" class="hover:text-primary dark:hover:text-white transition">Home 2 Layout</a></li>
+          <li><a href="departments.html" class="hover:text-primary dark:hover:text-white transition">Medical Specialties</a></li>
+          <li><a href="doctors.html" class="hover:text-primary dark:hover:text-white transition">Clinical Doctors</a></li>
+          <li><a href="about.html" class="hover:text-primary dark:hover:text-white transition">Institutional Info</a></li>
         </ul>
       </div>
 
       <div>
         <h4 class="font-extrabold text-sm mb-6 uppercase tracking-wider text-primary">Patient Access</h4>
-        <ul class="space-y-3.5 text-xs text-gray-400">
-          <li><a href="login.html" class="hover:text-white transition">Sign In Portal</a></li>
-          <li><a href="signup.html" class="hover:text-white transition">Register Account</a></li>
-          <li><a href="dashboard.html" class="hover:text-white transition">Outpatient Records</a></li>
-          <li><a href="contact.html" class="hover:text-white transition">Appointment Enquiry</a></li>
+        <ul class="space-y-3.5 text-xs text-gray-500 dark:text-gray-400">
+          <li><a href="login.html" class="hover:text-primary dark:hover:text-white transition">Sign In Portal</a></li>
+          <li><a href="signup.html" class="hover:text-primary dark:hover:text-white transition">Register Account</a></li>
+          <li><a href="dashboard.html" class="hover:text-primary dark:hover:text-white transition">Outpatient Records</a></li>
+          <li><a href="contact.html" class="hover:text-primary dark:hover:text-white transition">Appointment Enquiry</a></li>
         </ul>
       </div>
 
       <div>
         <h4 class="font-extrabold text-sm mb-6 uppercase tracking-wider text-primary">Support Desk</h4>
-        <div class="space-y-4 text-xs text-gray-400">
+        <div class="space-y-4 text-xs text-gray-500 dark:text-gray-400">
           <p class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-primary shrink-0"></i> <span>+1
               (555) 019-2830</span></p>
           <p class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-primary shrink-0"></i>
@@ -332,7 +323,7 @@
     </div>
 
     <div
-      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/5 pt-8 text-center flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-gray-100 dark:border-white/5 pt-8 text-center flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
       <p>&copy; 2026 Apex Multi-Specialty Clinic. All rights reserved.</p>
       <div class="flex gap-6">
         <a href="#" onclick="event.preventDefault();" class="hover:underline">Privacy Policy</a>

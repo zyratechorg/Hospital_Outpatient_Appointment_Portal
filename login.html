@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Apex Patient Portal | Log In</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   
   <!-- Tailwind CSS 3 CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -13,14 +14,14 @@
       theme: {
         extend: {
           colors: {
-            primary: '#087F8C',
-            secondary: '#16324F',
-            accent: '#E6A23C',
-            softIvory: '#F7F9F8',
-            cardWhite: '#FFFFFF',
-            darkSlate: '#243746',
-            primaryHover: '#066570',
-            secondaryHover: '#0F2338',
+            primary: 'var(--primary-teal)',
+            secondary: 'var(--secondary-navy)',
+            accent: 'var(--accent-amber)',
+            softIvory: 'var(--bg-ivory)',
+            cardWhite: 'var(--card-white)',
+            darkSlate: 'var(--text-slate)',
+            primaryHover: 'var(--primary-teal-hover)',
+            secondaryHover: 'var(--secondary-navy-hover)',
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
@@ -53,7 +54,19 @@
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="bg-gradient-to-br from-white to-primary/5 dark:from-[#0E1620] dark:to-[#16324F]/10 text-darkSlate dark:text-gray-200 min-h-screen py-20 flex items-center justify-center transition-colors duration-300">
+<body class="bg-gradient-to-br from-white to-primary/5 dark:from-[#0E1620] dark:to-[#16324F]/10 text-darkSlate dark:text-gray-200 min-h-screen py-20 flex items-center justify-center transition-colors duration-300 relative">
+
+  <!-- Top Right Actions -->
+  <div class="absolute top-4 sm:top-6 right-4 sm:right-6 z-50 flex items-center gap-2">
+    <!-- Language Toggle Button -->
+    <button id="lang-toggle-btn" class="p-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-cardWhite text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition shadow-sm" title="Toggle Language/RTL">
+      <i data-lucide="arrow-left-right" class="w-4 h-4 text-primary"></i>
+    </button>
+    <!-- Light/Dark Mode Button -->
+    <button id="theme-toggle-btn" class="p-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-cardWhite text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition shadow-sm">
+      <i id="theme-toggle-icon" data-lucide="moon" class="w-4 h-4"></i>
+    </button>
+  </div>
 
   <div class="w-full max-w-md mx-auto px-4">
     <div class="bg-white dark:bg-cardWhite rounded-2xl border border-gray-100 dark:border-gray-800 p-8 shadow-xl">
