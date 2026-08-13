@@ -571,6 +571,11 @@ function populateDropdowns() {
 // Dashboard Page Renderer
 function renderDashboard() {
   syncPatientDataFromStorage();
+
+  const sidebarName = document.getElementById("dash-patient-name");
+  if (sidebarName && state.currentUser) {
+    sidebarName.innerText = state.currentUser.name;
+  }
   
   // Highlight active sidebar item
   document.querySelectorAll(".dash-nav-item").forEach(item => {
@@ -616,6 +621,11 @@ function renderDashboard() {
 function renderDashboardOverview() {
   const user = state.currentUser;
   if (!user) return;
+
+  const welcomeName = document.getElementById("dash-welcome-name");
+  if (welcomeName) {
+    welcomeName.innerText = user.name;
+  }
 
   const upcomingApt = state.appointments.find(a => a.status === "Upcoming");
   const upcomingPanel = document.getElementById("dash-overview-upcoming");

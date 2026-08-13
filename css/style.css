@@ -23,6 +23,16 @@ body {
   overflow-x: hidden;
 }
 
+/* Custom Text Selection Styling */
+::selection {
+  background-color: var(--primary-teal);
+  color: #FFFFFF;
+}
+::-moz-selection {
+  background-color: var(--primary-teal);
+  color: #FFFFFF;
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Manrope', sans-serif;
   color: var(--secondary-navy);
@@ -56,6 +66,7 @@ h1, h2, h3, h4, h5, h6 {
   --text-slate: #E2E8F0;
   --secondary-navy: #F7F9F8;
   --secondary-navy-hover: #E2E8F0;
+  color-scheme: dark;
 }
 
 .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
@@ -68,9 +79,19 @@ input, select, textarea {
   font-family: inherit;
 }
 
+.dark input,
+.dark select,
+.dark textarea {
+  color-scheme: dark;
+}
+
 .dark select option {
   background-color: var(--card-white);
   color: var(--text-slate);
+}
+
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
 }
 
 /* Fade-in Transition for SPA Views */
@@ -206,4 +227,47 @@ a[title="X (Twitter)"]:hover {
 .dark a[title="X (Twitter)"]:hover {
   color: #FFFFFF !important;
   background-color: var(--primary-teal) !important;
+}
+
+/* Global Premium CTA Button Hover Animations */
+a.bg-primary, button.bg-primary,
+a.bg-secondary, button.bg-secondary,
+a[class*="bg-primary"], button[class*="bg-primary"],
+a[class*="bg-secondary"], button[class*="bg-secondary"],
+a[class*="border-primary"], button[class*="border-primary"],
+a[class*="border-secondary"], button[class*="border-secondary"],
+button[type="submit"],
+a#nav-signup-btn, a#mobile-signup-btn,
+section[class*="bg-[#16324F]"] a,
+section[class*="bg-[#17222E]"] a,
+.btn-primary, .btn-secondary {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), 
+              background-color 0.2s ease, 
+              border-color 0.2s ease, 
+              box-shadow 0.2s ease, 
+              color 0.2s ease !important;
+  will-change: transform;
+}
+
+a.bg-primary:hover, button.bg-primary:hover,
+a.bg-secondary:hover, button.bg-secondary:hover,
+a[class*="bg-primary"]:hover, button[class*="bg-primary"]:hover,
+a[class*="bg-secondary"]:hover, button[class*="bg-secondary"]:hover,
+a[class*="border-primary"]:hover, button[class*="border-primary"]:hover,
+a[class*="border-secondary"]:hover, button[class*="border-secondary"]:hover,
+button[type="submit"]:hover,
+a#nav-signup-btn:hover, a#mobile-signup-btn:hover,
+section[class*="bg-[#16324F]"] a:hover,
+section[class*="bg-[#17222E]"] a:hover,
+.btn-primary:hover, .btn-secondary:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 10px 20px -5px rgba(8, 127, 140, 0.3) !important;
+}
+
+/* Secondary CTA buttons adapted shadow color */
+a.bg-secondary:hover, button.bg-secondary:hover,
+a[class*="bg-secondary"]:hover, button[class*="bg-secondary"]:hover,
+section[class*="bg-[#16324F]"] a:hover,
+section[class*="bg-[#17222E]"] a:hover {
+  box-shadow: 0 10px 20px -5px rgba(22, 50, 79, 0.3) !important;
 }
