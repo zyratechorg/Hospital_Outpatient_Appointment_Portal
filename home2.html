@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Outpatient Care | Home 2</title>
+  <meta name="description" content="Experience world-class outpatient care. Access OPD consulting slots, search for doctors, and view clinical timetables.">
+  
+  <!-- Tailwind CSS 3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#087F8C',
+            secondary: '#16324F',
+            accent: '#E6A23C',
+            softIvory: '#F7F9F8',
+            cardWhite: '#FFFFFF',
+            darkSlate: '#243746',
+            primaryHover: '#066570',
+            secondaryHover: '#0F2338',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Manrope', 'sans-serif'],
+          },
+          fontSize: {
+            '2xs': '0.625rem',
+            '3xs': '0.5rem',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Synchronous theme loader (prevents flash-of-unstyled-content) -->
+  <script>
+    if (localStorage.getItem("hospital-theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  </script>
+  
+  <!-- Custom Styles CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-softIvory dark:bg-[#0E1620] text-darkSlate dark:text-gray-200 min-h-screen flex flex-col transition-colors duration-300">
+
+  <!-- Header -->
+  <header id="main-header" class="sticky top-0 z-40 bg-white/80 dark:bg-[#17222E]/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-md shadow-primary/20">
+          <i data-lucide="activity" class="w-5 h-5"></i>
+        </div>
+        <span class="font-heading text-lg font-extrabold text-secondary dark:text-white leading-tight tracking-tight">APEX CLINIC</span>
+      </a>
+
+      <!-- Desktop Nav Link Menu -->
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="index.html" class="nav-link text-sm font-medium hover:text-primary transition" data-translate="navHome1">Home 1</a>
+        <a href="home2.html" class="nav-link text-sm font-medium hover:text-primary transition" data-translate="navHome2">Home 2</a>
+        <a href="about.html" class="nav-link text-sm font-medium hover:text-primary transition" data-translate="navAbout">About Hospital</a>
+        <a href="departments.html" class="nav-link text-sm font-medium hover:text-primary transition" data-translate="navDepts">Departments</a>
+        <a href="doctors.html" class="nav-link text-sm font-medium hover:text-primary transition" data-translate="navDocs">Doctors</a>
+        <a href="contact.html" class="nav-link text-sm font-medium hover:text-primary transition" data-translate="navContact">Contact</a>
+        <a href="dashboard.html" class="nav-link text-sm font-medium hover:text-primary transition" data-translate="navDashboard">Dashboard</a>
+      </nav>
+
+      <!-- CTA & Utility Options -->
+      <div class="hidden lg:flex items-center gap-4">
+        
+        <!-- RTL Toggle -->
+        <button id="lang-toggle-btn" class="p-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition text-gray-500 dark:text-gray-400" title="Toggle Language/RTL">
+          <i data-lucide="arrow-left-right" class="w-4 h-4 text-primary"></i>
+        </button>
+
+        <!-- Light/Dark Mode -->
+        <button id="theme-toggle-btn" class="p-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition text-gray-500 dark:text-gray-400">
+          <i id="theme-toggle-icon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Access / Profile CTA -->
+        <a id="nav-login-btn" href="login.html" class="text-sm font-semibold text-secondary dark:text-white hover:text-primary transition" data-translate="navLogin">
+          Patient Login
+        </a>
+
+        <!-- Main Sign Up Button -->
+        <a id="nav-signup-btn" href="signup.html" class="py-2.5 px-5 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primaryHover transition shadow-md shadow-primary/10" data-translate="navSignup">
+          Sign Up
+        </a>
+      </div>
+
+      <!-- Mobile navigation menu button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+
+    </div>
+
+    <!-- Mobile Drawer dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-[#17222E] border-b border-gray-100 dark:border-gray-800 transition-all duration-300">
+      <div class="px-4 pt-2 pb-6 space-y-3 flex flex-col">
+        <a href="index.html" class="nav-link text-base font-medium py-2">Home 1</a>
+        <a href="home2.html" class="nav-link text-base font-medium py-2">Home 2</a>
+        <a href="about.html" class="nav-link text-base font-medium py-2">About Hospital</a>
+        <a href="departments.html" class="nav-link text-base font-medium py-2">Departments</a>
+        <a href="doctors.html" class="nav-link text-base font-medium py-2">Doctors</a>
+        <a href="contact.html" class="nav-link text-base font-medium py-2">Contact</a>
+        <a href="dashboard.html" class="nav-link text-base font-medium py-2" data-translate="navDashboard">Dashboard</a>
+        
+        <hr class="border-gray-100 dark:border-gray-800 my-2">
+        
+        <div class="flex items-center justify-between gap-4 py-2">
+          <button onclick="window.toggleLanguage()" class="flex-1 py-2 border border-gray-200 dark:border-gray-700 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5">
+            <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 text-primary"></i>
+            <span>Language</span>
+          </button>
+          <button onclick="window.toggleTheme()" class="flex-1 py-2 border border-gray-200 dark:border-gray-700 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 text-gray-500 dark:text-gray-400">
+            <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+            <span>Theme Toggle</span>
+          </button>
+        </div>
+
+        <a id="mobile-login-btn" href="login.html" class="block text-center py-2.5 border border-primary text-primary font-semibold rounded-lg" data-translate="navLogin">Patient Login</a>
+        <a id="mobile-signup-btn" href="signup.html" class="block text-center py-2.5 bg-primary text-white font-bold rounded-lg shadow-sm" data-translate="navSignup">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-[550px] lg:h-[650px] flex items-center justify-center bg-gray-900 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1200&auto=format&fit=crop" alt="Hospital Interior" class="absolute inset-0 w-full h-full object-cover opacity-45">
+    <div class="absolute inset-0 split-hero-overlay opacity-80"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center lg:text-left text-white grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-8">
+        <span class="bg-accent text-secondary text-2xs font-extrabold tracking-widest px-3 py-1.5 rounded-md uppercase inline-block mb-6">Patient-First Care</span>
+        <h1 class="text-white text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-none tracking-tight mb-6" data-translate="heroTitle2">
+          Healthcare Designed<br>Around You.
+        </h1>
+        <p class="text-sm sm:text-base text-gray-300 mb-8 max-w-xl leading-relaxed" data-translate="heroSub2">
+          Experience world-class clinical excellence. Discover schedules, book OPD consults, and access electronic reports instantly.
+        </p>
+        
+        <!-- Search Box Widget -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 p-2.5 rounded-2xl max-w-md shadow-2xl flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 px-3 flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-white/60"></i>
+            <input id="home2-search-input" type="text" placeholder="Search departments or doctors..." class="bg-transparent border-0 outline-none text-white text-xs w-full placeholder-white/50">
+          </div>
+          <button onclick="const q = document.getElementById('home2-search-input').value; if(q){ window.location.href='doctors.html?search=' + encodeURIComponent(q); }" class="py-2.5 px-5 bg-primary text-white text-xs font-bold rounded-xl hover:bg-primaryHover transition">Search</button>
+        </div>
+      </div>
+      
+      <!-- Consulting Widget Panel -->
+      <div class="lg:col-span-4 hidden lg:block bg-white/5 backdrop-blur-lg border border-white/10 p-6 rounded-2xl shadow-xl">
+        <h4 class="font-extrabold text-white text-sm mb-4">OPD Consultations Today</h4>
+        <div class="space-y-3.5">
+          <div class="flex items-center gap-3">
+            <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 status-glow-active"></div>
+            <span class="text-xs text-white font-semibold">General OPD: Active</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 status-glow-active"></div>
+            <span class="text-xs text-white font-semibold">Cardiology OPD: Active</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 status-glow-active"></div>
+            <span class="text-xs text-white font-semibold">Neurology OPD: Active</span>
+          </div>
+        </div>
+        <a href="departments.html" class="block text-center mt-6 py-2.5 bg-white text-secondary font-bold text-xs rounded-xl hover:bg-gray-100 transition">View OPD Timings</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specialty Filters Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="text-center max-w-xl mx-auto mb-12">
+      <h2 class="text-3xl font-extrabold text-secondary dark:text-white">Quick Specialty Filters</h2>
+      <p class="text-gray-500 text-sm mt-2">Filter doctor directory by specialty instantly.</p>
+    </div>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <a href="doctors.html?dept=cardiology" class="px-5 py-2.5 bg-white dark:bg-cardWhite rounded-xl border border-gray-100 dark:border-gray-800 text-xs font-semibold hover:border-primary hover:text-primary transition premium-shadow">Cardiology</a>
+      <a href="doctors.html?dept=neurology" class="px-5 py-2.5 bg-white dark:bg-cardWhite rounded-xl border border-gray-100 dark:border-gray-800 text-xs font-semibold hover:border-primary hover:text-primary transition premium-shadow">Neurology</a>
+      <a href="doctors.html?dept=orthopedics" class="px-5 py-2.5 bg-white dark:bg-cardWhite rounded-xl border border-gray-100 dark:border-gray-800 text-xs font-semibold hover:border-primary hover:text-primary transition premium-shadow">Orthopedics</a>
+      <a href="doctors.html?dept=pediatrics" class="px-5 py-2.5 bg-white dark:bg-cardWhite rounded-xl border border-gray-100 dark:border-gray-800 text-xs font-semibold hover:border-primary hover:text-primary transition premium-shadow">Pediatrics</a>
+      <a href="doctors.html?dept=dermatology" class="px-5 py-2.5 bg-white dark:bg-cardWhite rounded-xl border border-gray-100 dark:border-gray-800 text-xs font-semibold hover:border-primary hover:text-primary transition premium-shadow">Dermatology</a>
+      <a href="doctors.html?dept=general-medicine" class="px-5 py-2.5 bg-white dark:bg-cardWhite rounded-xl border border-gray-100 dark:border-gray-800 text-xs font-semibold hover:border-primary hover:text-primary transition premium-shadow">General Medicine</a>
+    </div>
+  </section>
+
+  <!-- Doctor Availability Grid -->
+  <section class="bg-white dark:bg-[#111A24] py-20 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-extrabold text-secondary dark:text-white">Doctor Consultation Timings</h2>
+        <p class="text-gray-500 text-sm mt-2">Available times for our leading specialists.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 bg-softIvory dark:bg-cardWhite border border-gray-100 dark:border-gray-800 rounded-xl">
+          <h4 class="font-bold text-secondary dark:text-white text-base">Dr. Marcus Sterling</h4>
+          <span class="text-xs text-primary block mt-1">Cardiology</span>
+          <div class="mt-4 pt-4 border-t border-gray-200/50 dark:border-gray-800 space-y-2 text-xs text-gray-500 dark:text-gray-400">
+            <p>Mon, Wed, Fri</p>
+            <p class="font-semibold text-secondary dark:text-white">09:00 AM - 01:00 PM</p>
+          </div>
+          <a href="dashboard.html?sub=book&doc=doc-1" class="block text-center mt-6 py-2 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primaryHover transition">Book Session</a>
+        </div>
+        <div class="p-6 bg-softIvory dark:bg-cardWhite border border-gray-100 dark:border-gray-800 rounded-xl">
+          <h4 class="font-bold text-secondary dark:text-white text-base">Dr. Elena Rostova</h4>
+          <span class="text-xs text-primary block mt-1">Cardiology</span>
+          <div class="mt-4 pt-4 border-t border-gray-200/50 dark:border-gray-800 space-y-2 text-xs text-gray-500 dark:text-gray-400">
+            <p>Tue, Thu, Sat</p>
+            <p class="font-semibold text-secondary dark:text-white">10:00 AM - 02:00 PM</p>
+          </div>
+          <a href="dashboard.html?sub=book&doc=doc-2" class="block text-center mt-6 py-2 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primaryHover transition">Book Session</a>
+        </div>
+        <div class="p-6 bg-softIvory dark:bg-cardWhite border border-gray-100 dark:border-gray-800 rounded-xl">
+          <h4 class="font-bold text-secondary dark:text-white text-base">Dr. Sarah Jenkins</h4>
+          <span class="text-xs text-primary block mt-1">Neurology</span>
+          <div class="mt-4 pt-4 border-t border-gray-200/50 dark:border-gray-800 space-y-2 text-xs text-gray-500 dark:text-gray-400">
+            <p>Mon, Tue, Thu</p>
+            <p class="font-semibold text-secondary dark:text-white">01:00 PM - 05:00 PM</p>
+          </div>
+          <a href="dashboard.html?sub=book&doc=doc-3" class="block text-center mt-6 py-2 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primaryHover transition">Book Session</a>
+        </div>
+        <div class="p-6 bg-softIvory dark:bg-cardWhite border border-gray-100 dark:border-gray-800 rounded-xl">
+          <h4 class="font-bold text-secondary dark:text-white text-base">Dr. Kenji Sato</h4>
+          <span class="text-xs text-primary block mt-1">Pediatrics</span>
+          <div class="mt-4 pt-4 border-t border-gray-200/50 dark:border-gray-800 space-y-2 text-xs text-gray-500 dark:text-gray-400">
+            <p>Mon - Fri</p>
+            <p class="font-semibold text-secondary dark:text-white">09:00 AM - 01:00 PM</p>
+          </div>
+          <a href="dashboard.html?sub=book&doc=doc-7" class="block text-center mt-6 py-2 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primaryHover transition">Book Session</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Process -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+    <div class="text-center max-w-xl mx-auto mb-16">
+      <h2 class="text-3xl font-extrabold text-secondary dark:text-white">Simple 3-Step OPD Check</h2>
+      <p class="text-gray-500 text-sm mt-2">Get consults easily without unnecessary queues.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
+      <div class="flex flex-col items-center text-center">
+        <div class="w-14 h-14 bg-primary text-white rounded-2xl flex items-center justify-center font-bold text-lg mb-6 shadow-md shadow-primary/20">1</div>
+        <h4 class="font-bold text-secondary dark:text-white text-base mb-2">Find a Specialist</h4>
+        <p class="text-gray-500 text-xs max-w-xs">Select departments and view available timings of doctors.</p>
+      </div>
+      <div class="flex flex-col items-center text-center">
+        <div class="w-14 h-14 bg-primary text-white rounded-2xl flex items-center justify-center font-bold text-lg mb-6 shadow-md shadow-primary/20">2</div>
+        <h4 class="font-bold text-secondary dark:text-white text-base mb-2">Choose Date & Time</h4>
+        <p class="text-gray-500 text-xs max-w-xs">Select your OPD consultation slot on the calendar widget.</p>
+      </div>
+      <div class="flex flex-col items-center text-center">
+        <div class="w-14 h-14 bg-primary text-white rounded-2xl flex items-center justify-center font-bold text-lg mb-6 shadow-md shadow-primary/20">3</div>
+        <h4 class="font-bold text-secondary dark:text-white text-base mb-2">Consult and Access PDFs</h4>
+        <p class="text-gray-500 text-xs max-w-xs">Meet your doctor and download prescriptions/lab PDFs online.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lab Report Panel -->
+  <section class="bg-white dark:bg-[#111A24] py-20 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="rounded-3xl overflow-hidden shadow-xl border border-gray-100 dark:border-gray-800 h-[380px]">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800" alt="Laboratory" class="w-full h-full object-cover">
+      </div>
+      <div>
+        <span class="text-primary text-xs font-bold uppercase tracking-wider block mb-2">Digital Diagnostics</span>
+        <h2 class="text-3xl font-extrabold text-secondary dark:text-white mb-6">Access Laboratory Reports Instantly</h2>
+        <p class="text-gray-600 dark:text-gray-400 text-sm mb-6 leading-relaxed">No need to visit the clinic to collect printed files. Access validated blood panels, hematology reports, and specialist recommendations immediately from your dashboard.</p>
+        <div class="flex flex-wrap gap-4">
+          <a href="login.html" class="px-5 py-3 bg-primary text-white text-xs font-bold rounded-xl shadow-sm hover:bg-primaryHover transition">Login & View Labs</a>
+          <a href="about.html" class="px-5 py-3 border border-secondary/20 dark:border-white/20 text-secondary dark:text-white text-xs font-bold rounded-xl hover:bg-secondary/5 transition">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patient Experience CTA -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="bg-[#16324F] dark:bg-[#17222E] text-white rounded-3xl p-8 md:p-12 shadow-xl relative overflow-hidden">
+      <div class="absolute inset-0 bg-primary/10"></div>
+      <div class="relative z-10 max-w-2xl">
+        <h3 class="text-2xl sm:text-3xl font-extrabold mb-4 text-white">Patient-Centered Excellence</h3>
+        <p class="text-gray-300 text-xs sm:text-sm leading-relaxed mb-6">Our outpatient services integrate modern equipment, digital access keys, and experienced primary practitioners to guarantee zero delays and quality consulting.</p>
+        <a href="signup.html" class="px-5 py-2.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primaryHover transition">Create Patient Account &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="main-footer" class="bg-[#16324F] dark:bg-[#17222E] text-white pt-16 pb-8 border-t border-white/5 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+      <div>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+            <i data-lucide="activity" class="w-5 h-5"></i>
+          </div>
+          <span class="font-heading text-base font-extrabold tracking-tight">APEX CLINIC</span>
+        </div>
+        <p class="text-gray-400 text-xs leading-relaxed max-w-xs mb-6" data-translate="footerText">
+          Providing compassionate, state-of-the-art healthcare to our community. Trust us with your family's health.
+        </p>
+        <div class="flex gap-3">
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="Facebook">
+            <i data-lucide="facebook" class="w-4 h-4"></i>
+          </a>
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="X (Twitter)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="Instagram">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="LinkedIn">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-extrabold text-sm mb-6 uppercase tracking-wider text-primary">Portal Navigation</h4>
+        <ul class="space-y-3.5 text-xs text-gray-400">
+          <li><a href="index.html" class="hover:text-white transition">Home 1 Layout</a></li>
+          <li><a href="home2.html" class="hover:text-white transition">Home 2 Layout</a></li>
+          <li><a href="departments.html" class="hover:text-white transition">Medical Specialties</a></li>
+          <li><a href="doctors.html" class="hover:text-white transition">Clinical Doctors</a></li>
+          <li><a href="about.html" class="hover:text-white transition">Institutional Info</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-extrabold text-sm mb-6 uppercase tracking-wider text-primary">Patient Access</h4>
+        <ul class="space-y-3.5 text-xs text-gray-400">
+          <li><a href="login.html" class="hover:text-white transition">Sign In Portal</a></li>
+          <li><a href="signup.html" class="hover:text-white transition">Register Account</a></li>
+          <li><a href="dashboard.html" class="hover:text-white transition">Outpatient Records</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Appointment Enquiry</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-extrabold text-sm mb-6 uppercase tracking-wider text-primary">Support Desk</h4>
+        <div class="space-y-4 text-xs text-gray-400">
+          <p class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-primary shrink-0"></i> <span>+1 (555) 019-2830</span></p>
+          <p class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-primary shrink-0"></i> <span>desk@apexclinic.example.com</span></p>
+          <p class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-primary shrink-0"></i> <span>102 Apex Blvd, New York, NY</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/5 pt-8 text-center flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+      <p>&copy; 2026 Apex Multi-Specialty Clinic. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" onclick="event.preventDefault();" class="hover:underline">Privacy Policy</a>
+        <a href="#" onclick="event.preventDefault();" class="hover:underline">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal components -->
+  <div id="doctor-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4 transition-all duration-300">
+    <div class="bg-white dark:bg-cardWhite rounded-2xl w-full max-w-3xl overflow-hidden p-6 md:p-8 premium-shadow relative transition-colors duration-300">
+      <button onclick="window.closeDoctorModal()" class="absolute top-4 right-4 p-2 text-gray-400 hover:text-gray-600 dark:hover:text-white rounded-lg">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="doctor-modal-content"></div>
+    </div>
+  </div>
+
+  <div id="general-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4 transition-all duration-300">
+    <div class="bg-white dark:bg-cardWhite rounded-2xl w-full max-w-xl overflow-hidden p-6 md:p-8 premium-shadow relative transition-colors duration-300">
+      <button onclick="window.closeGeneralModal()" class="absolute top-4 right-4 p-2 text-gray-400 hover:text-gray-600 dark:hover:text-white rounded-lg">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 id="general-modal-title" class="text-xl font-bold text-secondary dark:text-white mb-4">Details</h3>
+      <div id="general-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-w-sm pointer-events-none"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

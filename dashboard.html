@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Patient Portal | Dashboard</title>
+  
+  <!-- Tailwind CSS 3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#087F8C',
+            secondary: '#16324F',
+            accent: '#E6A23C',
+            softIvory: '#F7F9F8',
+            cardWhite: '#FFFFFF',
+            darkSlate: '#243746',
+            primaryHover: '#066570',
+            secondaryHover: '#0F2338',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Manrope', 'sans-serif'],
+          },
+          fontSize: {
+            '2xs': '0.625rem',
+            '3xs': '0.5rem',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <script>
+    if (localStorage.getItem("hospital-theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  </script>
+  
+  <!-- Custom Styles CSS -->
+  <link class="style-ref" rel="stylesheet" href="css/style.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-softIvory dark:bg-[#0E1620] text-darkSlate dark:text-gray-200 min-h-screen flex flex-col transition-colors duration-300">
+
+  <!-- Mobile Header (Visible only below lg) -->
+  <header class="lg:hidden flex items-center justify-between p-4 bg-white dark:bg-cardWhite border-b border-gray-100 dark:border-gray-800 sticky top-0 z-40 transition-colors duration-300">
+    <a href="index.html" class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white shadow-sm shadow-primary/20">
+        <i data-lucide="activity" class="w-4 h-4"></i>
+      </div>
+      <span class="font-heading text-xs font-extrabold text-secondary dark:text-white leading-none">APEX CLINIC</span>
+    </a>
+    <button id="mobile-sidebar-toggle" class="p-2 rounded-lg bg-gray-50 dark:bg-gray-800 text-gray-500 hover:text-primary transition">
+      <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+  </header>
+
+  <!-- Mobile Overlay -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-[#16324F]/50 dark:bg-[#0E1620]/80 z-40 hidden lg:hidden backdrop-blur-sm transition-opacity"></div>
+
+  <!-- Dashboard Container -->
+  <div class="flex-1 w-full flex">
+    
+    <!-- Sidebar Menu Navigation -->
+    <aside id="dashboard-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-cardWhite border-r border-gray-100 dark:border-gray-800 p-6 shadow-[4px_0_24px_rgba(0,0,0,0.02)] transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col h-[100dvh] overflow-y-auto">
+      
+      <!-- Mobile Close Button -->
+      <button id="mobile-sidebar-close" class="lg:hidden absolute top-6 right-6 p-1.5 text-gray-400 hover:text-rose-500 rounded-lg bg-gray-50 dark:bg-gray-800 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+        <!-- Brand Logo & Header Actions -->
+        <div class="flex items-center justify-between pb-6 border-b border-gray-100 dark:border-gray-800 mb-6 gap-2">
+          <a href="index.html" class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white shadow-sm shadow-primary/20">
+              <i data-lucide="activity" class="w-4 h-4"></i>
+            </div>
+            <span class="font-heading text-xs font-extrabold text-secondary dark:text-white leading-none">APEX CLINIC</span>
+          </a>
+          
+          <div class="flex items-center gap-1 shrink-0">
+            <!-- Language Toggle Button -->
+            <button id="lang-toggle-btn" class="p-1.5 border border-gray-100 dark:border-gray-800 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition" title="Toggle Language/RTL">
+              <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 text-primary"></i>
+            </button>
+            <!-- Light/Dark Mode Button -->
+            <button id="theme-toggle-btn" class="p-1.5 border border-gray-100 dark:border-gray-800 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition">
+              <i id="theme-toggle-icon" data-lucide="moon" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Patient Details Summary Card -->
+        <div class="flex items-center gap-3.5 pb-6 border-b border-gray-100 dark:border-gray-800 mb-6">
+          <div class="w-11 h-11 bg-primary text-white rounded-full flex items-center justify-center font-bold text-base shadow-sm">
+            P
+          </div>
+          <div>
+            <h4 id="dash-patient-name" class="font-bold text-secondary dark:text-white text-sm">Sarah Jenkins</h4>
+            <span class="text-3xs text-gray-400 block uppercase tracking-wider">Patient Portal ID</span>
+          </div>
+        </div>
+
+        <nav class="space-y-1">
+          <a href="#" class="dash-nav-item flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition" data-sub="overview">
+            <i data-lucide="grid" class="w-4 h-4 shrink-0"></i>
+            <span>Overview</span>
+          </a>
+          <a href="#" class="dash-nav-item flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition" data-sub="book">
+            <i data-lucide="calendar" class="w-4 h-4 shrink-0"></i>
+            <span>Book OPD Appointment</span>
+          </a>
+          <a href="#" class="dash-nav-item flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition" data-sub="appointments">
+            <i data-lucide="clock" class="w-4 h-4 shrink-0"></i>
+            <span>My Appointments</span>
+          </a>
+          <a href="#" class="dash-nav-item flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition" data-sub="prescriptions">
+            <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+            <span>Prescriptions</span>
+          </a>
+          <a href="#" class="dash-nav-item flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition" data-sub="reports">
+            <i data-lucide="activity" class="w-4 h-4 shrink-0"></i>
+            <span>Lab Reports</span>
+          </a>
+          <a href="#" class="dash-nav-item flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition" data-sub="profile">
+            <i data-lucide="user" class="w-4 h-4 shrink-0"></i>
+            <span>Patient Profile</span>
+          </a>
+          <hr class="border-gray-100 dark:border-gray-800 my-4">
+          <a href="#" id="dash-logout-action" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/20 transition">
+            <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+            <span>Logout</span>
+          </a>
+        </nav>
+    </aside>
+
+    <!-- Dashboard Interactive View Container -->
+    <main class="lg:ml-72 flex-1 w-full p-4 sm:p-6 lg:p-10 min-h-screen">
+        
+        <!-- Sub-View: Overview -->
+        <div id="dash-view-overview" class="space-y-6">
+          <div class="bg-gradient-to-r from-primary to-secondary p-8 rounded-2xl text-white shadow-lg relative overflow-hidden">
+            <div class="absolute inset-0 bg-white/5 backdrop-blur-3xl"></div>
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Active Outpatient Files</h2>
+                <p class="text-gray-300 text-xs sm:text-sm mt-1">Review active prescription regimens, upcoming tests, or download PDF files.</p>
+              </div>
+              <button onclick="state.dashboardSubView='book'; renderDashboard();" class="px-5 py-2.5 bg-accent hover:bg-amber-600 text-secondary font-bold text-xs rounded-xl shadow-md transition">Book OPD Slot Now</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-cardWhite rounded-2xl border border-gray-100 dark:border-gray-800 p-6 premium-shadow">
+              <h3 class="text-sm font-bold text-secondary dark:text-white uppercase tracking-wider text-gray-400 mb-4">Upcoming OPD Slot</h3>
+              <div id="dash-overview-upcoming"></div>
+            </div>
+            
+            <div class="bg-white dark:bg-cardWhite rounded-2xl border border-gray-100 dark:border-gray-800 p-6 premium-shadow flex flex-col justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-secondary dark:text-white uppercase tracking-wider text-gray-400 mb-4">OPD Status details</h3>
+                <div id="dash-overview-next-consult"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-cardWhite rounded-2xl border border-gray-100 dark:border-gray-800 p-6 premium-shadow">
+              <h3 class="text-sm font-bold text-secondary dark:text-white uppercase tracking-wider text-gray-400 mb-4">Recent E-Prescription</h3>
+              <div id="dash-overview-rx"></div>
+            </div>
+
+            <div class="bg-white dark:bg-cardWhite rounded-2xl border border-gray-100 dark:border-gray-800 p-6 premium-shadow">
+              <h3 class="text-sm font-bold text-secondary dark:text-white uppercase tracking-wider text-gray-400 mb-4">Latest Lab Report</h3>
+              <div id="dash-overview-lab"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-View: Book OPD Appointment -->
+        <div id="dash-view-book" class="bg-white dark:bg-cardWhite rounded-2xl border border-gray-100 dark:border-gray-800 p-6 md:p-8 premium-shadow hidden">
+          <h2 class="text-2xl font-extrabold text-secondary dark:text-white mb-2">Book Outpatient Appointment</h2>
+          <p class="text-xs text-gray-400 mb-6">OPD booking slots are validated by division directors and updated in real-time.</p>
+          
+          <form id="dash-booking-form" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Medical Department*</label>
+                <select id="dash-booking-dept" class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm" required>
+                  <!-- Populated dynamically by app.js -->
+                </select>
+              </div>
+              <div>
+                <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Consulting Specialist*</label>
+                <select id="dash-booking-doctor" class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm" required>
+                  <option value="">Select Doctor (Choose Dept first)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Date of Visit*</label>
+                <input id="dash-booking-date" type="date" class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm" required>
+              </div>
+              <div>
+                <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Available Timing Slot*</label>
+                <select id="dash-booking-time" class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm" required>
+                  <option value="">Select Time Slot</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 bg-primary hover:bg-primaryHover text-white font-bold rounded-lg text-sm shadow-md transition">
+              Confirm OPD Appointment
+            </button>
+          </form>
+        </div>
+
+        <!-- Sub-View: My Appointments -->
+        <div id="dash-view-appointments" class="bg-white dark:bg-cardWhite rounded-2xl border border-gray-100 dark:border-gray-800 premium-shadow hidden overflow-hidden">
+          <div class="p-6 border-b border-gray-100 dark:border-gray-800">
+            <h2 class="text-xl font-bold text-secondary dark:text-white">Appointment History</h2>
+            <p class="text-xs text-gray-400 mt-1">Review active scheduled slots and historical consult summaries.</p>
+          </div>
+          
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-100 dark:divide-gray-800">
+              <thead class="bg-gray-50 dark:bg-gray-800/40">
+                <tr class="text-left text-2xs uppercase tracking-wider text-gray-400 font-bold">
+                  <th class="px-6 py-3">Doctor</th>
+                  <th class="px-6 py-3">Department</th>
+                  <th class="px-6 py-3">Date</th>
+                  <th class="px-6 py-3">Time</th>
+                  <th class="px-6 py-3">Status</th>
+                  <th class="px-6 py-3">Type</th>
+                </tr>
+              </thead>
+              <tbody id="dash-appointments-list" class="divide-y divide-gray-100 dark:divide-gray-800"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-View: Prescriptions -->
+        <div id="dash-view-prescriptions" class="space-y-6 hidden">
+          <div class="bg-white dark:bg-cardWhite p-6 rounded-2xl border border-gray-100 dark:border-gray-800 premium-shadow">
+            <h2 class="text-xl font-bold text-secondary dark:text-white">Clinical Prescriptions</h2>
+            <p class="text-xs text-gray-400 mt-1">Regulate your medicines and dosage. Click PDF to download prescription sheets.</p>
+          </div>
+          
+          <div id="dash-prescriptions-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+
+        <!-- Sub-View: Lab Reports -->
+        <div id="dash-view-reports" class="space-y-6 hidden">
+          <div class="bg-white dark:bg-cardWhite p-6 rounded-2xl border border-gray-100 dark:border-gray-800 premium-shadow">
+            <h2 class="text-xl font-bold text-secondary dark:text-white">Laboratory Reports</h2>
+            <p class="text-xs text-gray-400 mt-1">Review active pathology panels, biological counts, and radiology test reports.</p>
+          </div>
+          
+          <div id="dash-reports-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+
+        <!-- Sub-View: Patient Profile -->
+        <div id="dash-view-profile" class="bg-white dark:bg-cardWhite rounded-2xl border border-gray-100 dark:border-gray-800 p-6 md:p-8 premium-shadow hidden">
+          <h2 class="text-xl font-bold text-secondary dark:text-white mb-2">Patient Demographics & Medical Files</h2>
+          <p class="text-xs text-gray-400 mb-6">Modify contact points or check critical metrics like blood groups and peanut allergies.</p>
+          
+          <form id="dash-profile-form" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Full Name</label>
+                <input id="profile-name" type="text" class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm" required>
+              </div>
+              <div>
+                <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Email Address</label>
+                <input id="profile-email" type="email" class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm" readonly>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Mobile Number</label>
+                <input id="profile-phone" type="tel" class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm" required>
+              </div>
+              <div>
+                <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Date of Birth</label>
+                <input id="profile-dob" type="date" class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm" required>
+              </div>
+              <div>
+                <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Gender</label>
+                <select id="profile-gender" class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm" required>
+                  <option>Female</option>
+                  <option>Male</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <hr class="border-gray-100 dark:border-gray-800 my-4">
+            
+            <h3 class="font-bold text-secondary dark:text-white text-sm mb-4">Outpatient Medical Information</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Blood Group</label>
+                <input id="profile-blood" type="text" placeholder="O+" class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm">
+              </div>
+              <div>
+                <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Known Allergies</label>
+                <input id="profile-allergies" type="text" placeholder="Penicillin" class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm">
+              </div>
+              <div>
+                <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Chronic Conditions</label>
+                <input id="profile-conditions" type="text" placeholder="Hypothyroidism" class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Emergency Contact details</label>
+              <input id="profile-emergency" type="text" placeholder="John Jenkins (+1 555-019-2835)" class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm">
+            </div>
+
+            <div class="pt-4 flex justify-end gap-3">
+              <button type="button" onclick="state.dashboardSubView='overview'; renderDashboard();" class="px-5 py-2.5 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 text-sm font-semibold rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition">Cancel</button>
+              <button type="submit" class="px-6 py-2.5 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primaryHover transition shadow-sm">Save Changes</button>
+            </div>
+          </form>
+        </div>
+
+    </main>
+  </div>
+
+  <!-- Standalone Dashboard Console Footer Removed -->
+
+  <!-- Modal containers -->
+  <div id="general-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4 transition-all duration-300">
+    <div class="bg-white dark:bg-cardWhite rounded-2xl w-full max-w-xl overflow-hidden p-6 md:p-8 premium-shadow relative transition-colors duration-300">
+      <button onclick="window.closeGeneralModal()" class="absolute top-4 right-4 p-2 text-gray-400 hover:text-gray-600 dark:hover:text-white rounded-lg">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 id="general-modal-title" class="text-xl font-bold text-secondary dark:text-white mb-4">Details</h3>
+      <div id="general-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-w-sm pointer-events-none"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

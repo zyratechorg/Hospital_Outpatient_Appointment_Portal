@@ -1,1 +1,698 @@
-testr
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Outpatient Care | Home 1</title>
+  <meta name="description"
+    content="Book outpatient appointments with trusted specialists, manage your visits, and access prescriptions & lab reports securely.">
+
+  <!-- Tailwind CSS 3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#087F8C',
+            secondary: '#16324F',
+            accent: '#E6A23C',
+            softIvory: '#F7F9F8',
+            cardWhite: '#FFFFFF',
+            darkSlate: '#243746',
+            primaryHover: '#066570',
+            secondaryHover: '#0F2338',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Manrope', 'sans-serif'],
+          },
+          fontSize: {
+            '2xs': '0.625rem',
+            '3xs': '0.5rem',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Synchronous theme loader (prevents flash-of-unstyled-content) -->
+  <script>
+    if (localStorage.getItem("hospital-theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  </script>
+
+  <!-- Custom Styles CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body
+  class="bg-softIvory dark:bg-[#0E1620] text-darkSlate dark:text-gray-200 min-h-screen flex flex-col transition-colors duration-300">
+
+  <!-- Sticky Header -->
+  <header id="main-header"
+    class="sticky top-0 z-40 bg-white/80 dark:bg-[#17222E]/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex items-center gap-3">
+        <div
+          class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-md shadow-primary/20">
+          <i data-lucide="activity" class="w-5 h-5"></i>
+        </div>
+        <span
+          class="font-heading text-lg font-extrabold text-secondary dark:text-white leading-tight tracking-tight">APEX
+          CLINIC</span>
+      </a>
+
+      <!-- Desktop Nav Link Menu -->
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="index.html" class="nav-link text-sm font-medium hover:text-primary transition"
+          data-translate="navHome1">Home 1</a>
+        <a href="home2.html" class="nav-link text-sm font-medium hover:text-primary transition"
+          data-translate="navHome2">Home 2</a>
+        <a href="about.html" class="nav-link text-sm font-medium hover:text-primary transition"
+          data-translate="navAbout">About Hospital</a>
+        <a href="departments.html" class="nav-link text-sm font-medium hover:text-primary transition"
+          data-translate="navDepts">Departments</a>
+        <a href="doctors.html" class="nav-link text-sm font-medium hover:text-primary transition"
+          data-translate="navDocs">Doctors</a>
+        <a href="contact.html" class="nav-link text-sm font-medium hover:text-primary transition"
+          data-translate="navContact">Contact</a>
+        <a href="dashboard.html" class="nav-link text-sm font-medium hover:text-primary transition"
+          data-translate="navDashboard">Dashboard</a>
+      </nav>
+
+      <!-- CTA & Utility Options -->
+      <div class="hidden lg:flex items-center gap-4">
+
+        <!-- RTL Toggle -->
+        <button id="lang-toggle-btn"
+          class="p-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition text-gray-500 dark:text-gray-400"
+          title="Toggle Language/RTL">
+          <i data-lucide="arrow-left-right" class="w-4 h-4 text-primary"></i>
+        </button>
+
+        <!-- Light/Dark Mode -->
+        <button id="theme-toggle-btn"
+          class="p-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition text-gray-500 dark:text-gray-400">
+          <i id="theme-toggle-icon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Access / Profile CTA -->
+        <a id="nav-login-btn" href="login.html"
+          class="text-sm font-semibold text-secondary dark:text-white hover:text-primary transition"
+          data-translate="navLogin">
+          Patient Login
+        </a>
+
+        <!-- Main Sign Up Button -->
+        <a id="nav-signup-btn" href="signup.html"
+          class="py-2.5 px-5 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primaryHover transition shadow-md shadow-primary/10"
+          data-translate="navSignup">
+          Sign Up
+        </a>
+      </div>
+
+      <!-- Mobile navigation menu button -->
+      <button id="mobile-menu-btn"
+        class="lg:hidden p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+
+    </div>
+
+    <!-- Mobile Drawer dropdown -->
+    <div id="mobile-menu"
+      class="hidden lg:hidden bg-white dark:bg-[#17222E] border-b border-gray-100 dark:border-gray-800 transition-all duration-300">
+      <div class="px-4 pt-2 pb-6 space-y-3 flex flex-col">
+        <a href="index.html" class="nav-link text-base font-medium py-2">Home 1</a>
+        <a href="home2.html" class="nav-link text-base font-medium py-2">Home 2</a>
+        <a href="about.html" class="nav-link text-base font-medium py-2">About Hospital</a>
+        <a href="departments.html" class="nav-link text-base font-medium py-2">Departments</a>
+        <a href="doctors.html" class="nav-link text-base font-medium py-2">Doctors</a>
+        <a href="contact.html" class="nav-link text-base font-medium py-2">Contact</a>
+        <a href="dashboard.html" class="nav-link text-base font-medium py-2" data-translate="navDashboard">Dashboard</a>
+
+        <hr class="border-gray-100 dark:border-gray-800 my-2">
+
+        <div class="flex items-center justify-between gap-4 py-2">
+          <button onclick="window.toggleLanguage()"
+            class="flex-1 py-2 border border-gray-200 dark:border-gray-700 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5">
+            <i data-lucide="arrow-left-right" class="w-3.5 h-3.5 text-primary"></i>
+            <span>Language</span>
+          </button>
+          <button onclick="window.toggleTheme()"
+            class="flex-1 py-2 border border-gray-200 dark:border-gray-700 text-xs font-semibold rounded-lg flex items-center justify-center gap-1.5 text-gray-500 dark:text-gray-400">
+            <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+            <span>Theme Toggle</span>
+          </button>
+        </div>
+
+        <a id="mobile-login-btn" href="login.html"
+          class="block text-center py-2.5 border border-primary text-primary font-semibold rounded-lg"
+          data-translate="navLogin">Patient Login</a>
+        <a id="mobile-signup-btn" href="signup.html"
+          class="block text-center py-2.5 bg-primary text-white font-bold rounded-lg shadow-sm"
+          data-translate="navSignup">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section
+    class="relative overflow-hidden bg-gradient-to-br from-white via-softIvory to-primary/5 dark:from-[#0E1620] dark:via-[#0E1620] dark:to-[#16324F]/20 py-20 lg:py-32">
+    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1200&auto=format&fit=crop"
+      alt="Hospital Background"
+      class="absolute inset-0 w-full h-full object-cover opacity-[0.07] dark:opacity-20 pointer-events-none">
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span
+          class="inline-block bg-primary/10 text-primary text-xs uppercase tracking-widest font-extrabold px-3 py-1 rounded-full mb-6">
+          Accredited Medical Center
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none mb-6"
+          data-translate="heroTitle1">
+          Expert Care.<br>Easier Appointments.
+        </h1>
+        <p class="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-lg leading-relaxed"
+          data-translate="heroSub1">
+          Book outpatient appointments with trusted specialists, manage your visits, and access your medical information
+          securely from one place.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="contact.html"
+            class="px-6 py-3 bg-primary text-white text-base font-bold rounded-xl hover:bg-primaryHover transition shadow-lg shadow-primary/20"
+            data-translate="btnBookNow">
+            Book an Appointment
+          </a>
+          <a href="doctors.html"
+            class="px-6 py-3 border border-secondary/20 dark:border-white/20 text-secondary dark:text-white text-base font-bold rounded-xl hover:bg-secondary/5 transition"
+            data-translate="btnFindDoc">
+            Find a Doctor
+          </a>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="absolute inset-0 bg-primary rounded-3xl rotate-3 opacity-10"></div>
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-gray-800">
+          <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop"
+            alt="Doctor consulting patient" class="w-full h-[400px] object-cover animate-fade-in">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Appointment Widget -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-20">
+    <div
+      class="bg-white dark:bg-cardWhite rounded-2xl border border-gray-100 dark:border-gray-800 p-6 md:p-8 premium-shadow">
+      <h3 class="text-lg font-bold text-secondary dark:text-white mb-4">Quick OPD Slot Enquiry</h3>
+      <form onsubmit="event.preventDefault(); window.location.href='contact.html';"
+        class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <div>
+          <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Department</label>
+          <select
+            class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm"
+            required>
+            <option>General Medicine</option>
+            <option>Cardiology</option>
+            <option>Neurology</option>
+            <option>Pediatrics</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Preferred Date</label>
+          <input type="date"
+            class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm"
+            required>
+        </div>
+        <div>
+          <label class="block text-2xs uppercase tracking-wider text-gray-400 font-bold mb-1">Timing Pref</label>
+          <select
+            class="w-full border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg text-sm"
+            required>
+            <option>Morning (08:00 AM - 12:00 PM)</option>
+            <option>Afternoon (12:00 PM - 04:00 PM)</option>
+            <option>Evening (04:00 PM - 08:00 PM)</option>
+          </select>
+        </div>
+        <button type="submit"
+          class="w-full bg-primary text-white py-3 px-4 font-bold rounded-lg text-sm hover:bg-primaryHover transition">
+          Check Slots
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Medical Departments Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h2 class="text-3xl font-extrabold tracking-tight mb-4" data-translate="secDeptsTitle">Medical Departments</h2>
+      <p class="text-gray-500 text-sm">We provide diagnostic, clinical, and preventative specialties managed by
+        accredited medical heads.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div
+        class="bg-white dark:bg-cardWhite rounded-xl border border-gray-100 dark:border-gray-800 overflow-hidden premium-shadow premium-shadow-hover transition duration-300 flex flex-col justify-between">
+        <div>
+          <div class="h-44 bg-gray-100 mb-6">
+            <img src="https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=600&auto=format&fit=crop" alt="Cardiology" class="w-full h-full object-cover">
+          </div>
+          <div class="px-6">
+            <h3 class="text-xl font-bold text-secondary dark:text-white mb-2">Cardiology</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Comprehensive heart care including diagnostic tests,
+              interventional cardiology, and preventative wellness.</p>
+          </div>
+        </div>
+        <div class="px-6 pb-6">
+          <a href="doctors.html?dept=cardiology" class="text-primary font-semibold text-sm hover:underline">View
+            Department &rarr;</a>
+        </div>
+      </div>
+      <div
+        class="bg-white dark:bg-cardWhite rounded-xl border border-gray-100 dark:border-gray-800 overflow-hidden premium-shadow premium-shadow-hover transition duration-300 flex flex-col justify-between">
+        <div>
+          <div class="h-44 bg-gray-100 mb-6">
+            <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?q=80&w=600&auto=format&fit=crop" alt="Neurology" class="w-full h-full object-cover">
+          </div>
+          <div class="px-6">
+            <h3 class="text-xl font-bold text-secondary dark:text-white mb-2">Neurology</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Advanced diagnosis and treatment of brain, spinal
+              cord, nerve, and muscle disorders.</p>
+          </div>
+        </div>
+        <div class="px-6 pb-6">
+          <a href="doctors.html?dept=neurology" class="text-primary font-semibold text-sm hover:underline">View Department
+            &rarr;</a>
+        </div>
+      </div>
+      <div
+        class="bg-white dark:bg-cardWhite rounded-xl border border-gray-100 dark:border-gray-800 overflow-hidden premium-shadow premium-shadow-hover transition duration-300 flex flex-col justify-between">
+        <div>
+          <div class="h-44 bg-gray-100 mb-6">
+            <img src="https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?q=80&w=600&auto=format&fit=crop" alt="Pediatrics" class="w-full h-full object-cover">
+          </div>
+          <div class="px-6">
+            <h3 class="text-xl font-bold text-secondary dark:text-white mb-2">Pediatrics</h3>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Compassionate healthcare for infants, children, and
+              adolescents, including immunization.</p>
+          </div>
+        </div>
+        <div class="px-6 pb-6">
+          <a href="doctors.html?dept=pediatrics" class="text-primary font-semibold text-sm hover:underline">View
+            Department &rarr;</a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-12">
+      <a href="departments.html"
+        class="inline-flex items-center gap-2 px-6 py-3 border border-primary text-primary font-bold rounded-xl hover:bg-primary/5 transition">
+        <span>Explore All 10 Departments</span>
+        <i data-lucide="grid" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured Doctors -->
+  <section class="bg-white dark:bg-[#111A24] py-20 lg:py-28 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-3xl font-extrabold tracking-tight mb-4" data-translate="secDocsTitle">Featured Specialists</h2>
+        <p class="text-gray-500 text-sm">Consult with highly qualified clinical doctors and heads of departments.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div
+          class="bg-white dark:bg-cardWhite border border-gray-100 dark:border-gray-800 rounded-xl overflow-hidden premium-shadow">
+          <div class="h-64 bg-gray-100"><img
+              src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=600"
+              class="w-full h-full object-cover object-top"></div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-secondary dark:text-white">Dr. Marcus Sterling</h3>
+            <p class="text-xs text-primary font-medium">Cardiology • MD, DM</p>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mt-3">Senior Interventional Cardiologist specialized in
+              coronary angioplasty.</p>
+            <div class="mt-6 flex justify-between gap-3">
+              <button onclick="window.viewDoctorProfile('doc-1')"
+                class="flex-1 py-2 text-center border border-primary text-primary text-xs font-semibold rounded-lg hover:bg-primary/5 transition">View
+                Profile</button>
+              <button onclick="window.bookDoctorApt('doc-1')"
+                class="flex-1 py-2 text-center bg-primary text-white text-xs font-bold rounded-lg hover:bg-primaryHover transition">Book
+                OPD</button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="bg-white dark:bg-cardWhite border border-gray-100 dark:border-gray-800 rounded-xl overflow-hidden premium-shadow">
+          <div class="h-64 bg-gray-100"><img src="https://images.pexels.com/photos/5998467/pexels-photo-5998467.jpeg"
+              class="w-full h-full object-cover object-top"></div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-secondary dark:text-white">Dr. Elena Rostova</h3>
+            <p class="text-xs text-primary font-medium">Cardiology • MD, DM, FESC</p>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mt-3">Expert in non-invasive cardiology and pediatric
+              cardiology screenings.</p>
+            <div class="mt-6 flex justify-between gap-3">
+              <button onclick="window.viewDoctorProfile('doc-2')"
+                class="flex-1 py-2 text-center border border-primary text-primary text-xs font-semibold rounded-lg hover:bg-primary/5 transition">View
+                Profile</button>
+              <button onclick="window.bookDoctorApt('doc-2')"
+                class="flex-1 py-2 text-center bg-primary text-white text-xs font-bold rounded-lg hover:bg-primaryHover transition">Book
+                OPD</button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="bg-white dark:bg-cardWhite border border-gray-100 dark:border-gray-800 rounded-xl overflow-hidden premium-shadow">
+          <div class="h-64 bg-gray-100"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=600"
+              class="w-full h-full object-cover object-top"></div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-secondary dark:text-white">Dr. Sarah Jenkins</h3>
+            <p class="text-xs text-primary font-medium">Neurology • MD, PhD</p>
+            <p class="text-gray-600 dark:text-gray-400 text-sm mt-3">Renowned neurologist focusing on stroke
+              rehabilitation and epilepsy.</p>
+            <div class="mt-6 flex justify-between gap-3">
+              <button onclick="window.viewDoctorProfile('doc-3')"
+                class="flex-1 py-2 text-center border border-primary text-primary text-xs font-semibold rounded-lg hover:bg-primary/5 transition">View
+                Profile</button>
+              <button onclick="window.bookDoctorApt('doc-3')"
+                class="flex-1 py-2 text-center bg-primary text-white text-xs font-bold rounded-lg hover:bg-primaryHover transition">Book
+                OPD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-12">
+        <a href="doctors.html" class="text-primary font-bold hover:underline text-sm inline-flex items-center gap-1">
+          <span>Browse Full Medical Directory</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="text-primary text-xs font-bold uppercase tracking-wider block mb-2">Our Standards</span>
+        <h2 class="text-3xl font-extrabold tracking-tight mb-6" data-translate="whyUsTitle">Why Choose Our Hospital</h2>
+        <div class="space-y-6">
+          <div class="flex gap-4">
+            <div class="w-10 h-10 shrink-0 bg-primary/10 text-primary rounded-lg flex items-center justify-center"><i
+                data-lucide="shield" class="w-5 h-5"></i></div>
+            <div>
+              <h4 class="font-bold text-secondary dark:text-white text-base">Verified Specialist Credentials</h4>
+              <p class="text-gray-600 dark:text-gray-400 text-xs mt-1">Every doctor is credentialed by medical boards
+                with proven track records.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-10 h-10 shrink-0 bg-primary/10 text-primary rounded-lg flex items-center justify-center"><i
+                data-lucide="file-text" class="w-5 h-5"></i></div>
+            <div>
+              <h4 class="font-bold text-secondary dark:text-white text-base">Direct Prescription & Report Access</h4>
+              <p class="text-gray-600 dark:text-gray-400 text-xs mt-1">Get immediate download-friendly PDF lab reports
+                and prescription details.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-10 h-10 shrink-0 bg-primary/10 text-primary rounded-lg flex items-center justify-center"><i
+                data-lucide="clock" class="w-5 h-5"></i></div>
+            <div>
+              <h4 class="font-bold text-secondary dark:text-white text-base">Efficient OPD Booking Flow</h4>
+              <p class="text-gray-600 dark:text-gray-400 text-xs mt-1">Real-time scheduling. No long queue waiting rooms
+                for consultations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="bg-gray-100 rounded-3xl overflow-hidden shadow-xl border border-gray-100 dark:border-gray-800 h-[380px]">
+        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=800"
+          alt="Hospital Reception Consulting" class="w-full h-full object-cover">
+      </div>
+    </div>
+  </section>
+
+  <!-- Patient Services Section -->
+  <section class="bg-white dark:bg-[#111A24] py-20 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="text-primary text-xs uppercase tracking-wider font-bold block mb-2">Our Solutions</span>
+      <h2 class="text-3xl font-extrabold text-secondary dark:text-white mb-12">Comprehensive Patient Services</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div
+          class="bg-softIvory dark:bg-cardWhite rounded-2xl border border-gray-100 dark:border-gray-800 overflow-hidden premium-shadow premium-shadow-hover transition duration-300 flex flex-col justify-between text-center">
+          <div>
+            <div class="h-44 bg-gray-100 mb-6">
+              <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=600&auto=format&fit=crop" alt="OPD Consultations" class="w-full h-full object-cover">
+            </div>
+            <div class="px-6 pb-6">
+              <h4 class="text-lg font-bold text-secondary dark:text-white mb-2">OPD Consultations</h4>
+              <p class="text-gray-500 text-xs leading-relaxed">Book clinical consults across 10 specialized divisions.
+                Follow up easily with your records.</p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="bg-softIvory dark:bg-cardWhite rounded-2xl border border-gray-100 dark:border-gray-800 overflow-hidden premium-shadow premium-shadow-hover transition duration-300 flex flex-col justify-between text-center">
+          <div>
+            <div class="h-44 bg-gray-100 mb-6">
+              <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=600&auto=format&fit=crop" alt="Diagnostics & Labs" class="w-full h-full object-cover">
+            </div>
+            <div class="px-6 pb-6">
+              <h4 class="text-lg font-bold text-secondary dark:text-white mb-2">Diagnostics & Labs</h4>
+              <p class="text-gray-500 text-xs leading-relaxed">Access accurate blood reports, urine cultures, and radiology
+                details securely online.</p>
+            </div>
+          </div>
+        </div>
+        <div
+          class="bg-softIvory dark:bg-cardWhite rounded-2xl border border-gray-100 dark:border-gray-800 overflow-hidden premium-shadow premium-shadow-hover transition duration-300 flex flex-col justify-between text-center">
+          <div>
+            <div class="h-44 bg-gray-100 mb-6">
+              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=600&auto=format&fit=crop" alt="E-Prescriptions" class="w-full h-full object-cover">
+            </div>
+            <div class="px-6 pb-6">
+              <h4 class="text-lg font-bold text-secondary dark:text-white mb-2">E-Prescriptions</h4>
+              <p class="text-gray-500 text-xs leading-relaxed">Download clinical prescriptions containing dosage guides
+                directly from patient portal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patient Testimonials -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-primary text-xs uppercase font-bold tracking-wider">Patient Experience</span>
+      <h2 class="text-3xl font-extrabold tracking-tight mt-2 text-secondary dark:text-white">What Our Patients Say</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-white dark:bg-cardWhite border border-gray-100 dark:border-gray-800 p-6 rounded-xl premium-shadow text-center flex flex-col justify-between h-full">
+        <div>
+          <div class="flex gap-1 text-amber-500 mb-4 font-bold justify-center">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6 text-center">"Scheduling a consultation with Dr.
+            Sterling was incredibly fast. The prescription was uploaded to the dashboard almost immediately after the
+            appointment."</p>
+        </div>
+        <div class="flex items-center justify-center gap-3 text-left mt-auto">
+          <div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden shrink-0"><img
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100"
+              class="w-full h-full object-cover"></div>
+          <div>
+            <strong class="text-xs text-secondary dark:text-white font-bold block">Clarissa Vance</strong>
+            <span class="text-3xs text-gray-400 block">Outpatient Cardiology</span>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-cardWhite border border-gray-100 dark:border-gray-800 p-6 rounded-xl premium-shadow text-center flex flex-col justify-between h-full">
+        <div>
+          <div class="flex gap-1 text-amber-500 mb-4 font-bold justify-center">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6 text-center">"Highly professional portal. Toggling
+            LTR to RTL is extremely clean, and downloading lab PDFs from my phone worked without any hiccups."</p>
+        </div>
+        <div class="flex items-center justify-center gap-3 text-left mt-auto">
+          <div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden shrink-0"><img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100"
+              class="w-full h-full object-cover"></div>
+          <div>
+            <strong class="text-xs text-secondary dark:text-white font-bold block">Kamal Al-Fayez</strong>
+            <span class="text-3xs text-gray-400 block">Neurology Patient</span>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white dark:bg-cardWhite border border-gray-100 dark:border-gray-800 p-6 rounded-xl premium-shadow text-center flex flex-col justify-between h-full">
+        <div>
+          <div class="flex gap-1 text-amber-500 mb-4 font-bold justify-center">
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+          </div>
+          <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6 text-center">"Our family doctor recommended this
+            hospital. The digital dashboard tracks all medical information. Booking OPD visits for my kids is so easy."
+          </p>
+        </div>
+        <div class="flex items-center justify-center gap-3 text-left mt-auto">
+          <div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden shrink-0"><img
+              src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100"
+              class="w-full h-full object-cover"></div>
+          <div>
+            <strong class="text-xs text-secondary dark:text-white font-bold block">Sarah Jenkins</strong>
+            <span class="text-3xs text-gray-400 block">Pediatrics Care</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Emergency / Contact CTA -->
+  <section class="bg-[#16324F] dark:bg-[#17222E] text-white py-16 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-translate="emergencyCall">Emergency OPD
+          Hotlines: +1 (800) 555-0199</h2>
+        <p class="text-gray-400 text-xs sm:text-sm mt-2">Available 24/7 for acute outpatient referrals and emergency
+          response services.</p>
+      </div>
+      <a href="contact.html"
+        class="px-6 py-3.5 bg-primary hover:bg-primaryHover text-white font-bold rounded-xl shadow-lg transition">Contact
+        Clinic</a>
+    </div>
+  </section>
+
+  <footer id="main-footer"
+    class="bg-[#16324F] dark:bg-[#17222E] text-white pt-16 pb-8 border-t border-white/5 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+      <div>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+            <i data-lucide="activity" class="w-5 h-5"></i>
+          </div>
+          <span class="font-heading text-base font-extrabold tracking-tight">APEX CLINIC</span>
+        </div>
+        <p class="text-gray-400 text-xs leading-relaxed max-w-xs mb-6" data-translate="footerText">
+          Providing compassionate, state-of-the-art healthcare to our community. Trust us with your family's health.
+        </p>
+        <div class="flex gap-3">
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="Facebook">
+            <i data-lucide="facebook" class="w-4 h-4"></i>
+          </a>
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="X (Twitter)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="Instagram">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a href="#" onclick="event.preventDefault();" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-primary hover:text-white flex items-center justify-center text-gray-400 transition" title="LinkedIn">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-extrabold text-sm mb-6 uppercase tracking-wider text-primary">Portal Navigation</h4>
+        <ul class="space-y-3.5 text-xs text-gray-400">
+          <li><a href="index.html" class="hover:text-white transition">Home 1 Layout</a></li>
+          <li><a href="home2.html" class="hover:text-white transition">Home 2 Layout</a></li>
+          <li><a href="departments.html" class="hover:text-white transition">Medical Specialties</a></li>
+          <li><a href="doctors.html" class="hover:text-white transition">Clinical Doctors</a></li>
+          <li><a href="about.html" class="hover:text-white transition">Institutional Info</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-extrabold text-sm mb-6 uppercase tracking-wider text-primary">Patient Access</h4>
+        <ul class="space-y-3.5 text-xs text-gray-400">
+          <li><a href="login.html" class="hover:text-white transition">Sign In Portal</a></li>
+          <li><a href="signup.html" class="hover:text-white transition">Register Account</a></li>
+          <li><a href="dashboard.html" class="hover:text-white transition">Outpatient Records</a></li>
+          <li><a href="contact.html" class="hover:text-white transition">Appointment Enquiry</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-extrabold text-sm mb-6 uppercase tracking-wider text-primary">Support Desk</h4>
+        <div class="space-y-4 text-xs text-gray-400">
+          <p class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-primary shrink-0"></i> <span>+1
+              (555) 019-2830</span></p>
+          <p class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-primary shrink-0"></i>
+            <span>desk@apexclinic.example.com</span>
+          </p>
+          <p class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-primary shrink-0"></i>
+            <span>102 Apex Blvd, New York, NY</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/5 pt-8 text-center flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+      <p>&copy; 2026 Apex Multi-Specialty Clinic. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" onclick="event.preventDefault();" class="hover:underline">Privacy Policy</a>
+        <a href="#" onclick="event.preventDefault();" class="hover:underline">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Doctor Details Modal -->
+  <div id="doctor-modal"
+    class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4 transition-all duration-300">
+    <div
+      class="bg-white dark:bg-cardWhite rounded-2xl w-full max-w-3xl overflow-hidden p-6 md:p-8 premium-shadow relative transition-colors duration-300">
+      <button onclick="window.closeDoctorModal()"
+        class="absolute top-4 right-4 p-2 text-gray-400 hover:text-gray-600 dark:hover:text-white rounded-lg">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="doctor-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- General Details Modal -->
+  <div id="general-modal"
+    class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4 transition-all duration-300">
+    <div
+      class="bg-white dark:bg-cardWhite rounded-2xl w-full max-w-xl overflow-hidden p-6 md:p-8 premium-shadow relative transition-colors duration-300">
+      <button onclick="window.closeGeneralModal()"
+        class="absolute top-4 right-4 p-2 text-gray-400 hover:text-gray-600 dark:hover:text-white rounded-lg">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 id="general-modal-title" class="text-xl font-bold text-secondary dark:text-white mb-4">Details</h3>
+      <div id="general-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-w-sm pointer-events-none"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
