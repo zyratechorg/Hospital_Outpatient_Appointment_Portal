@@ -39,11 +39,15 @@
   </script>
 
   <script>
-    if (localStorage.getItem("hospital-theme") === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    (function() {
+      var saved = localStorage.getItem("hospital-theme");
+      var isDark = saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      if (isDark) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    })();
   </script>
 
   <!-- Custom Styles CSS -->

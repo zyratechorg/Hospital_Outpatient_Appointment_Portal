@@ -112,8 +112,24 @@ function highlightActiveNavLink() {
 
 // Theme Management
 function initTheme() {
-  const savedTheme = localStorage.getItem("hospital-theme") || "light";
-  setTheme(savedTheme);
+  const savedTheme = localStorage.getItem("hospital-theme");
+  if (savedTheme) {
+    setTheme(savedTheme);
+  } else {
+    // Respect OS / browser dark-mode preference
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setTheme(prefersDark ? "dark" : "light");
+  }
+
+  // Listen for live OS theme changes so the site reacts immediately
+  if (window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+      // Only auto-follow the OS when the user hasn't explicitly overridden
+      if (!localStorage.getItem("hospital-theme")) {
+        setTheme(e.matches ? "dark" : "light");
+      }
+    });
+  }
 }
 
 function setTheme(theme) {
