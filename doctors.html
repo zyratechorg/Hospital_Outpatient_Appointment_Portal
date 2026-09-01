@@ -129,7 +129,7 @@
 
     <!-- Mobile Drawer dropdown -->
     <div id="mobile-menu"
-      class="hidden lg:hidden bg-white dark:bg-[#17222E] border-b border-gray-100 dark:border-gray-800 transition-all duration-300">
+      class="hidden lg:hidden absolute top-full left-0 w-full bg-white dark:bg-[#17222E] border-b border-gray-100 dark:border-gray-800 transition-all duration-300 shadow-xl z-50">
       <div class="px-4 pt-2 pb-6 space-y-3 flex flex-col">
         <a href="index.html" class="nav-link text-base font-medium py-2">Home 1</a>
         <a href="home2.html" class="nav-link text-base font-medium py-2">Home 2</a>
@@ -162,14 +162,13 @@
   </header>
 
   <!-- Title Banner -->
-  <!-- Title Banner -->
-  <section class="relative bg-secondary text-white py-16 text-center overflow-hidden">
-    <img src="https://images.pexels.com/photos/21826918/pexels-photo-21826918.jpeg" alt="Hospital Interior"
-      class="absolute inset-0 w-full h-full object-cover opacity-35">
+  <section class="relative bg-secondary text-white py-24 md:py-32 text-center overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop" alt="Hospital Interior"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-40">
     <div class="absolute inset-0 split-hero-overlay opacity-80"></div>
     <div class="max-w-7xl mx-auto px-4 relative z-10">
-      <h1 class="text-white text-3xl sm:text-4xl font-extrabold" data-translate="navDocs">Our Medical Specialists</h1>
-      <p class="text-gray-300 text-sm mt-3 max-w-xl mx-auto">Consult with board-certified clinical practitioners,
+      <h1 class="text-white text-3xl sm:text-4xl md:text-5xl font-extrabold" data-translate="navDocs">Our Medical Specialists</h1>
+      <p class="text-gray-200 text-sm md:text-base mt-4 max-w-xl mx-auto">Consult with board-certified clinical practitioners,
         researchers, and care coordinators.</p>
     </div>
   </section>
@@ -177,21 +176,21 @@
   <!-- Search & Filters -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
     <div
-      class="bg-white dark:bg-cardWhite border border-gray-100 dark:border-gray-800 p-6 rounded-2xl premium-shadow flex flex-col md:flex-row gap-4 items-center justify-between">
+      class="bg-white dark:bg-cardWhite border border-gray-200 dark:border-gray-700 p-6 rounded-2xl shadow-lg flex flex-col md:flex-row gap-6 items-center justify-center max-w-4xl mx-auto">
 
       <!-- Text Search -->
       <div
-        class="w-full md:w-1/3 flex items-center gap-2 border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-3 py-2.5 rounded-lg text-sm">
-        <i data-lucide="search" class="w-4 h-4 text-gray-400"></i>
+        class="w-full md:w-1/2 flex items-center gap-3 border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-3 rounded-xl text-base focus-within:border-primary transition-colors shadow-sm">
+        <i data-lucide="search" class="w-5 h-5 text-gray-500"></i>
         <input id="doctor-search-input" type="text" placeholder="Search doctor by name or specialty..."
-          class="bg-transparent border-0 outline-none w-full">
+          class="bg-transparent border-0 outline-none w-full text-gray-800 dark:text-gray-100 placeholder-gray-400">
       </div>
 
       <!-- Dropdown filter -->
       <div
-        class="w-full md:w-1/3 flex items-center gap-2 border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-3 py-2.5 rounded-lg text-sm">
-        <i data-lucide="filter" class="w-4 h-4 text-gray-400"></i>
-        <select id="doctor-dept-filter" class="bg-transparent border-0 outline-none w-full">
+        class="w-full md:w-1/3 flex items-center gap-3 border-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-4 py-3 rounded-xl text-base focus-within:border-primary transition-colors shadow-sm">
+        <i data-lucide="filter" class="w-5 h-5 text-gray-500"></i>
+        <select id="doctor-dept-filter" class="bg-transparent border-0 outline-none w-full text-gray-800 dark:text-gray-100 cursor-pointer">
           <option value="all">All Departments</option>
           <option value="cardiology">Cardiology</option>
           <option value="neurology">Neurology</option>
@@ -218,7 +217,7 @@
   <!-- Footer -->
   <footer id="main-footer"
     class="bg-white dark:bg-[#17222E] text-darkSlate dark:text-white pt-16 pb-8 border-t border-gray-100 dark:border-white/5 transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
       <div>
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
